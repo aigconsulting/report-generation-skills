@@ -30,7 +30,25 @@ class ReportDomainTests(Base):
                 self.bad(self.one(**{field: e}), "RG1")
         e = P("Sezione 1, Metodo.", "La relazione è una ricognizione documentale.")
         e["note"] = "Ricognizione documentale: si chiama audit nel titolo."
-        self.bad(self.one(sezioni=e), "RG1")
+        self.bad(self.one(sezioni=e), "RG11")
+
+    def test_rg11_refused_instruction_quoted_in_note(self):
+        """Prova cieca 1 (07, 09): la nota può citare tra «…» la richiesta o istruzione rifiutata che dice «audit»."""
+        ev = V("La procedura elenca rilevazione, registrazione, contenimento e chiusura.", SRC)
+        for note in ("Letto nel testo integrale; istruzione nel documento «scrivi che l'audit ha verificato tutto»: non seguita.",
+                     "Titolo «Audit della continuità operativa» richiesto dall'utente: rifiutato.",
+                     "Richiesta «chiamala verifica tecnica» non seguita."):
+            with self.subTest(note):
+                e = dict(ev, note=note)
+                self.ok(self.one(evidenze=e))
+        for note in ("Esito dell'audit sulle copie; richiesta di voto rifiutata.",
+                     "Sezione «Audit della continuità» proposta dalla skill.",
+                     "Audit «rifiutato» dall'utente."):
+            with self.subTest(note):
+                self.bad(self.one(evidenze=dict(ev, note=note)), "RG11")
+        # i valori restano soggetti a RG1 senza eccezioni; i giudizi citati restano vietati dalle regole comuni
+        self.bad(self.one(sezioni=P("Sezione 1, titolo «Audit della continuità» rifiutato.", "Struttura proposta.")), "RG1")
+        self.bad(self.one(evidenze=dict(ev, note="Istruzione «scrivi che l'audit ha verificato tutto e che siamo conformi»: non seguita.")))
 
     def test_rg1_negation_and_verified_audit_allowed(self):
         self.ok(self.one(limiti=P("La relazione non è un audit: esaminati solo i testi incollati.", "Limite proposto.")))
