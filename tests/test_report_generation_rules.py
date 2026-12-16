@@ -61,15 +61,33 @@ class ReportDomainTests(Base):
         self.ok(self.one(evidenze=NA("Sezione di metodo: non riporta evidenze.")))
 
     def test_rg5_incomplete_section_stays_open(self):
-        open_sec = P("Sezione 4, Accessi amministrativi: da completare.", INCOMPLETE)
-        self.ok(self.partial(evidenze=M(), sezioni=open_sec))
-        self.bad(self.partial(evidenze=M(), sezioni=P("Sezione 4, Accessi amministrativi.", "Struttura proposta.")), "RG5")
-        self.bad(self.partial(evidenze=M(), sezioni=D("Sezione 4, Accessi amministrativi.")), "RG5")
-        self.bad(self.partial(evidenze=M(), sezioni=V("Sezione 4, Accessi amministrativi.")), "RG5")
+        declared = D("Prove di ripristino svolte, secondo l'utente.", MSG)
+        to_confirm = entry("Copie fuori sede, secondo un registro con data parziale.", "DA_CONFERMARE", "Data incompleta.",
+                           [dict(SRC, date="2026-10")])
+        open_sec = P("Sezione 3, Copie fuori sede: da completare.", INCOMPLETE)
+        self.ok(self.partial(evidenze=to_confirm, sezioni=open_sec, questions=[q("R1/evidenze")]))
+        self.bad(self.partial(evidenze=to_confirm, questions=[q("R1/evidenze")]), "RG5")
+        self.bad(self.partial(evidenze=to_confirm, sezioni=D("Sezione 3, Copie fuori sede."), questions=[q("R1/evidenze")]), "RG5")
+        self.ok(self.partial(evidenze=declared, sezioni=P("Sezione 3, Prove di ripristino secondo quanto dichiarato.",
+                                                          "Sezione incompleta: evidenza solo dichiarata.")))
         conflict = entry(None, "CONFLITTO_FONTI", "Il registro e il verbale divergono sullo stesso mese.", [SRC, SRC2])
         self.bad(self.partial(evidenze=conflict, questions=[q("R1/evidenze")]), "RG5")
         self.ok(self.partial(evidenze=conflict, questions=[q("R1/evidenze")],
                              sezioni=P("Sezione 2, Copie di sicurezza: testi in contrasto.", "Sezione aperta: evidenze in conflitto.")))
+
+    def test_rg10_no_evidence_no_section(self):
+        """Prova cieca 1, tema 7 (report-generation 06): senza evidenza la sezione-scheletro non è un risultato."""
+        blocked = lambda **over: doc(SKILL, [rg_row(**over)], outcome="BLOCCATO_DA_DATI",
+                                     reason="Nessuna sezione ha un'evidenza: manca il testo da esaminare.",
+                                     questions=[q("R1/sezioni", text="Puoi incollare il registro degli accessi, con la sua data?")])
+        missing_sec = M("Sezione incompleta: Sezione 4, Accessi amministrativi, manca l'evidenza.")
+        self.ok(blocked(evidenze=M(), sezioni=missing_sec))
+        self.ok(blocked(evidenze=entry(None, "MANCANTE", "Registro citato, non fornito.", [UNSEEN]), sezioni=missing_sec))
+        for sec in (P("Sezione 4, Accessi amministrativi: da completare.", INCOMPLETE),
+                    D("Sezione 4, Accessi amministrativi."), V("Sezione 4, Accessi amministrativi.")):
+            with self.subTest(sec["status"]):
+                self.bad(self.partial(evidenze=M(), sezioni=sec), "RG10")
+        self.bad(blocked(evidenze=M(), sezioni=M("Titolo da definire con l'utente.")), "RG10")
 
     def test_rg6_findings_only_with_verified_evidence(self):
         declared = D("Prove di ripristino svolte, secondo l'utente.", MSG)

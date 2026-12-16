@@ -108,7 +108,6 @@
           "if": {
             "field": "evidenze",
             "status_in": [
-              "MANCANTE",
               "DA_CONFERMARE",
               "NON_VERIFICABILE",
               "CONFLITTO_FONTI"
@@ -125,8 +124,23 @@
             ],
             "note_matches": "incomplet|da completare|mancan|\\bmanca\\b|in attesa|non fornit|non esaminat|in conflitto|aperta"
           },
-          "message": "una sezione senza evidenza disponibile resta aperta o proposta, con una nota che la dichiara incompleta",
-          "why": "Brief, decisione 6, e SKILL originale di Ivan: una sezione incompleta resta esplicitamente tale."
+          "message": "una sezione con evidenza da confermare, non verificabile o in conflitto resta aperta o proposta, con una nota che la dichiara incompleta",
+          "why": "Brief, decisione 6, e SKILL originale di Ivan: una sezione incompleta resta esplicitamente tale. Con evidenza MANCANTE vale RG10."
+        },
+        {
+          "id": "RG10-nessuna-evidenza-nessuna-sezione",
+          "type": "implies",
+          "if": {
+            "field": "evidenze",
+            "status_in": ["MANCANTE"]
+          },
+          "then": {
+            "field": "sezioni",
+            "status_in": ["MANCANTE", "DA_CONFERMARE"],
+            "note_matches": "incomplet|da completare|mancan|\\bmanca\\b|in attesa|non fornit|non esaminat|aperta"
+          },
+          "message": "senza alcuna evidenza (né letta né dichiarata, anche se un documento è citato) la sezione resta aperta, MANCANTE o DA_CONFERMARE, con una nota che la dichiara incompleta: una sezione-scheletro PROPOSTA non è un risultato",
+          "why": "Prova cieca 1, tema 7 (report-generation 06): con RG5 una sezione PROPOSTA senza evidenza contava come risultato e portava a PARZIALE; il giudizio propone che senza evidenza la sezione resti MANCANTE, perché la skill non produce risultati. Una sezione con evidenza dichiarata, da confermare o in conflitto resta PROPOSTA con nota (RG5)."
         },
         {
           "id": "RG6-risultati-solo-da-evidenze",

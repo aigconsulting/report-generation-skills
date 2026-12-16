@@ -158,9 +158,9 @@
           "examined": false
         },
         "sezioni": {
-          "value": "Sezione 4, Accessi amministrativi: da completare con un estratto datato del registro degli accessi.",
-          "status": "PROPOSTA",
-          "note": "Sezione incompleta: manca l'evidenza; resta nella relazione come sezione da completare.",
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Sezione incompleta: Sezione 4, Accessi amministrativi, manca l'evidenza; da completare con un estratto datato del registro degli accessi.",
           "sources": [],
           "examined": false
         },
@@ -192,7 +192,7 @@
     {
       "id": "Q1",
       "text": "Puoi incollare un estratto datato del registro degli accessi amministrativi?",
-      "resolves": "R3/evidenze"
+      "resolves": "R3/sezioni"
     },
     {
       "id": "Q2",

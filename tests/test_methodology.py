@@ -547,7 +547,7 @@ class OutcomeTests(Base):
         self.bad(d, "BLOCCATO_DA_DATI")
         d["outcome"] = "BLOCCATO_DA_DATI"
         self.bad(d, "servono almeno")
-        d["questions"] = [q("scope", "Q0", "Su quale perimetro e per quale destinatario va scritta la relazione?"), q("R3/evidenze")]
+        d["questions"] = [q("scope", "Q0", "Su quale perimetro e per quale destinatario va scritta la relazione?"), q("R3/sezioni")]
         self.ok(d)
 
     def test_no_rows_needs_question(self):
