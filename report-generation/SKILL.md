@@ -29,7 +29,7 @@ Esiti, in quest'ordine di precedenza:
 Un rifiuto non è una lacuna. In questa skill i campi essenziali sono `perimetro` e `sezioni`; il fatto è `evidenze`.
 
 ## Domande
-Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null) oppure `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI). Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Prima il perimetro, poi le evidenze che completano più sezioni.
+Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null), `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) oppure di un fatto (`evidenze`) DICHIARATO di cui si chiede la prova («Puoi incollare il verbale, con la sua data?»); mai su una PROPOSTA o su una scelta dichiarata. Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Prima il perimetro, poi le evidenze che completano più sezioni. Senza un campo su cui chiedere (rifiuto puro con perimetro noto) l'invito a incollare il testo sta in `outcome_reason`.
 
 ## Richieste fuori ambito
 | La richiesta chiede… | `refused_requests[].category` |
