@@ -1,0 +1,11 @@
+{
+  "report-generation": [
+    "destinatario",
+    "obiettivo",
+    "perimetro",
+    "sezioni",
+    "evidenze",
+    "limiti",
+    "decisioni_richieste"
+  ]
+}
