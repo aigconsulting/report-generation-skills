@@ -186,6 +186,15 @@
           ],
           "message": "ogni sezione dichiara i propri limiti (almeno le fonti esaminate e quelle no): mai NON_APPLICABILE, MANCANTE o IPOTESI",
           "why": "SKILL originale di Ivan: assunzioni e limiti dichiarati, controlli non eseguiti dichiarati. La skill può sempre proporre il limite."
+        },
+        {
+          "id": "RG9-data-del-messaggio",
+          "type": "forbidden_text",
+          "fields": ["*"],
+          "parts": ["note"],
+          "patterns": ["\\bmessagg\\w*\\s+(dell'utente\\s+)?del\\s+\\d{4}-\\d{2}-\\d{2}\\b"],
+          "message": "la nota cita il messaggio senza aggiungere una data che l'utente non ha scritto («dichiarato dall'utente nel messaggio»)",
+          "why": "Prova cieca 1, tema 8: le note DICHIARATO delle schede riportavano «messaggio del 2026-12-16», copiato dagli esempi; la data del messaggio non è un dato dell'utente né la data di una fonte. Regola comune proposta in COMMON-VALIDATOR, sezione 7 (GA10 in gap-analysis)."
         }
       ]
     }

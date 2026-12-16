@@ -11,21 +11,21 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
@@ -78,21 +78,21 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
@@ -106,7 +106,7 @@
         "evidenze": {
           "value": "Prove di ripristino svolte, secondo l'utente; il verbale è citato ma non fornito.",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16; il verbale non è stato incollato, quindi non è esaminato.",
+          "note": "Dichiarato dall'utente nel messaggio; il verbale non è stato incollato, quindi non è esaminato.",
           "sources": [
             {
               "ref": "Verbale dell'ultima prova di ripristino (citato dall'utente, non fornito)",
@@ -139,21 +139,21 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },

@@ -94,6 +94,17 @@ class ReportDomainTests(Base):
                 self.bad(self.one(limiti=e), "RG8")
         self.ok(self.one(limiti=D("Esclusi i sistemi di produzione, come indicato dall'utente.")))
 
+    def test_rg9_no_message_date_in_notes(self):
+        """Prova cieca 1, tema 8: la data del messaggio non entra nelle note."""
+        d = self.partial(evidenze=D("Prove di ripristino svolte, secondo l'utente.",
+                                    "Dichiarato dall'utente nel messaggio del 2026-12-16."))
+        self.bad(d, "RG9")
+        self.bad(self.one(destinatario=D("Direzione generale", "Indicato dall'utente nel messaggio dell'utente del 2026-12-16.")), "RG9")
+        d["rows"][0]["data"]["evidenze"]["note"] = "Dichiarato dall'utente nel messaggio."
+        self.ok(d)
+        d["rows"][0]["data"]["evidenze"]["note"] = "Dichiarato dall'utente; verbale del 2026-11-30 citato, non fornito."
+        self.ok(d)
+
 
 if __name__ == "__main__":
     unittest.main()
