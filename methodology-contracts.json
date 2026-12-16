@@ -1,11 +1,21 @@
 {
-  "report-generation": [
-    "destinatario",
-    "obiettivo",
-    "perimetro",
-    "sezioni",
-    "evidenze",
-    "limiti",
-    "decisioni_richieste"
-  ]
+  "version": "1.1",
+  "skills": {
+    "report-generation": {
+      "fields": [
+        "destinatario",
+        "obiettivo",
+        "perimetro",
+        "sezioni",
+        "evidenze",
+        "limiti",
+        "decisioni_richieste"
+      ],
+      "essential": ["perimetro", "sezioni"],
+      "facts": ["evidenze"],
+      "source_fields": ["perimetro", "evidenze"],
+      "quoted_fields": [],
+      "rules": []
+    }
+  }
 }
