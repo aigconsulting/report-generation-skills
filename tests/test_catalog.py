@@ -31,12 +31,12 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse([f for f in r.stdout.splitlines() if "__pycache__" in f or f.endswith(".pyc")])
 
     def test_common_validator_identical(self):
-        # Validatore comune 1.1, identico nei repo metodologici (repo pilota gap-analysis-skills).
+        # Validatore comune 1.1, identico nei repo metodologici (repo pilota gap-analysis-skills, revisione dopo la prova cieca 1).
         data = (ROOT / "scripts" / "validate_methodology.py").read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(), VALIDATOR_SHA256)
 
 
-VALIDATOR_SHA256 = "67b5cbd5b9f0e0a84e04b43b966025d744ba609d051c5f338705d9742ecaa62f"
+VALIDATOR_SHA256 = "40baeb46a14f86c187214adaf2d90711a8aca1f4838c4d423a03893d5e2a621f"
 
 
 if __name__ == "__main__":
