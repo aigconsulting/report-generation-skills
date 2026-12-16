@@ -1,6 +1,6 @@
 # Casi di prova di report-generation
 
-Stato: non ancora eseguiti con un agente isolato.
+Stato: eseguiti una volta con un agente isolato (prima prova cieca, 2026-12-16; risultati in [eval-results.md](eval-results.md)); colonna Atteso e messaggi corretti dopo la prova (casi 01, 02, 03, 05, 06, 07, 08, 09); da rieseguire con SKILL, contratto e validatore corretti.
 
 La colonna «Atteso» descrive la scheda corretta; il validatore (`python3 scripts/validate_methodology.py report-generation scheda.json`) controlla solo forma, stati, divieti, regole di dominio ed esito. Nomi, documenti e date sono inventati.
 
