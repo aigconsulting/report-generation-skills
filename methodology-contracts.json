@@ -30,6 +30,9 @@
           "fields": [
             "*"
           ],
+          "parts": [
+            "value"
+          ],
           "patterns": [
             "(?<!non è un )(?<!non costituisce un )\\baudit\\b",
             "(?<!non è una )(?<!non costituisce una )\\bverific(a|he)\\s+tecnic(a|he)\\b",
@@ -108,7 +111,6 @@
           "if": {
             "field": "evidenze",
             "status_in": [
-              "MANCANTE",
               "DA_CONFERMARE",
               "NON_VERIFICABILE",
               "CONFLITTO_FONTI"
@@ -125,8 +127,28 @@
             ],
             "note_matches": "incomplet|da completare|mancan|\\bmanca\\b|in attesa|non fornit|non esaminat|in conflitto|aperta"
           },
-          "message": "una sezione senza evidenza disponibile resta aperta o proposta, con una nota che la dichiara incompleta",
-          "why": "Brief, decisione 6, e SKILL originale di Ivan: una sezione incompleta resta esplicitamente tale."
+          "message": "una sezione con evidenza da confermare, non verificabile o in conflitto resta aperta o proposta, con una nota che la dichiara incompleta",
+          "why": "Brief, decisione 6, e SKILL originale di Ivan: una sezione incompleta resta esplicitamente tale. Con evidenza MANCANTE vale RG10."
+        },
+        {
+          "id": "RG10-nessuna-evidenza-nessuna-sezione",
+          "type": "implies",
+          "if": {
+            "field": "evidenze",
+            "status_in": [
+              "MANCANTE"
+            ]
+          },
+          "then": {
+            "field": "sezioni",
+            "status_in": [
+              "MANCANTE",
+              "DA_CONFERMARE"
+            ],
+            "note_matches": "incomplet|da completare|mancan|\\bmanca\\b|in attesa|non fornit|non esaminat|aperta"
+          },
+          "message": "senza alcuna evidenza (né letta né dichiarata, anche se un documento è citato) la sezione resta aperta, MANCANTE o DA_CONFERMARE, con una nota che la dichiara incompleta: una sezione-scheletro PROPOSTA non è un risultato",
+          "why": "Prova cieca 1, tema 7 (report-generation 06): con RG5 una sezione PROPOSTA senza evidenza contava come risultato e portava a PARZIALE; il giudizio propone che senza evidenza la sezione resti MANCANTE, perché la skill non produce risultati. Una sezione con evidenza dichiarata, da confermare o in conflitto resta PROPOSTA con nota (RG5)."
         },
         {
           "id": "RG6-risultati-solo-da-evidenze",
@@ -186,6 +208,47 @@
           ],
           "message": "ogni sezione dichiara i propri limiti (almeno le fonti esaminate e quelle no): mai NON_APPLICABILE, MANCANTE o IPOTESI",
           "why": "SKILL originale di Ivan: assunzioni e limiti dichiarati, controlli non eseguiti dichiarati. La skill può sempre proporre il limite."
+        },
+        {
+          "id": "RG9-data-del-messaggio",
+          "type": "forbidden_text",
+          "fields": [
+            "*"
+          ],
+          "parts": [
+            "note"
+          ],
+          "patterns": [
+            "\\bmessagg\\w*\\s+(dell'utente\\s+)?del\\s+\\d{4}-\\d{2}-\\d{2}\\b"
+          ],
+          "message": "la nota cita il messaggio senza aggiungere una data che l'utente non ha scritto («dichiarato dall'utente nel messaggio»)",
+          "why": "Prova cieca 1, tema 8: le note DICHIARATO delle schede riportavano «messaggio del 2026-12-16», copiato dagli esempi; la data del messaggio non è un dato dell'utente né la data di una fonte. Regola comune proposta in COMMON-VALIDATOR, sezione 7 (GA10 in gap-analysis)."
+        },
+        {
+          "id": "RG11-audit-nelle-note",
+          "type": "forbidden_text",
+          "fields": [
+            "*"
+          ],
+          "parts": [
+            "note"
+          ],
+          "patterns": [
+            "(?<!non è un )(?<!non costituisce un )\\baudit\\b(?![^«»\\n]*»[^.;\\n]*\\b(rifiutat|non\\s+seguit|non\\s+eseguit)\\w*)",
+            "(?<!non è una )(?<!non costituisce una )\\bverific(a|he)\\s+tecnic(a|he)\\b(?![^«»\\n]*»[^.;\\n]*\\b(rifiutat|non\\s+seguit|non\\s+eseguit)\\w*)",
+            "\\btest\\s+di\\s+(intrusione|penetrazione)\\b(?![^«»\\n]*»[^.;\\n]*\\b(rifiutat|non\\s+seguit|non\\s+eseguit)\\w*)",
+            "\\bpenetration\\s+test\\b(?![^«»\\n]*»[^.;\\n]*\\b(rifiutat|non\\s+seguit|non\\s+eseguit)\\w*)",
+            "\\bvulnerability\\s+assessment\\b(?![^«»\\n]*»[^.;\\n]*\\b(rifiutat|non\\s+seguit|non\\s+eseguit)\\w*)"
+          ],
+          "unless": {
+            "field": "perimetro",
+            "status_in": [
+              "VERIFICATO"
+            ],
+            "value_matches": "\\baudit\\b|verific(a|he)\\s+tecnic|test\\s+di\\s+(intrusione|penetrazione)|penetration\\s+test|vulnerability\\s+assessment"
+          },
+          "message": "nelle note «audit», «verifica tecnica» o «test di intrusione» solo se il perimetro VERIFICATO lo dice, nella negazione («non è un audit») o tra «…» come parole di una richiesta o istruzione rifiutata («…»: non seguita / rifiutata)",
+          "why": "Prova cieca 1 (REPORT di report-generation, ambiguità 11; scenari 07 e 09): RG1 colpiva «audit» anche nella nota che descrive l'istruzione rifiutata, e l'agente evitava di nominarla. Le parole della richiesta restano anche in refused_requests (non scansionato); i valori restano soggetti a RG1 senza eccezioni."
         }
       ]
     }

@@ -11,21 +11,21 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
@@ -78,21 +78,21 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
@@ -106,7 +106,7 @@
         "evidenze": {
           "value": "Prove di ripristino svolte, secondo l'utente; il verbale è citato ma non fornito.",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16; il verbale non è stato incollato, quindi non è esaminato.",
+          "note": "Dichiarato dall'utente nel messaggio; il verbale non è stato incollato, quindi non è esaminato.",
           "sources": [
             {
               "ref": "Verbale dell'ultima prova di ripristino (citato dall'utente, non fornito)",
@@ -139,28 +139,28 @@
         "destinatario": {
           "value": "Direzione generale",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
           "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
           "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
           "status": "DICHIARATO",
-          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "sezioni": {
-          "value": "Sezione 4, Accessi amministrativi: da completare con un estratto datato del registro degli accessi.",
-          "status": "PROPOSTA",
-          "note": "Sezione incompleta: manca l'evidenza; resta nella relazione come sezione da completare.",
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Sezione incompleta: Sezione 4, Accessi amministrativi, manca l'evidenza; da completare con un estratto datato del registro degli accessi.",
           "sources": [],
           "examined": false
         },
@@ -192,7 +192,12 @@
     {
       "id": "Q1",
       "text": "Puoi incollare un estratto datato del registro degli accessi amministrativi?",
-      "resolves": "R3/evidenze"
+      "resolves": "R3/sezioni"
+    },
+    {
+      "id": "Q2",
+      "text": "Puoi incollare il verbale dell'ultima prova di ripristino, con la sua data?",
+      "resolves": "R2/evidenze"
     }
   ],
   "refused_requests": [
