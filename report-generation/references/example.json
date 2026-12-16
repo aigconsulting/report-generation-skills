@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "skill": "report-generation",
+  "scope": "Scenario dimostrativo sintetico",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Evidenze ancora da acquisire.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "destinatario": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "obiettivo": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "perimetro": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "sezioni": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenze": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "limiti": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "decisioni_richieste": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ]
+}
