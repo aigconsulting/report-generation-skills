@@ -1,0 +1,146 @@
+{
+  "version": "1.1",
+  "skill": "report-generation",
+  "scope": "Relazione per la direzione sulla ricognizione documentale di copie di sicurezza e gestione degli incidenti della Cooperativa Esempio (dati sintetici).",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Tutte le sezioni si basano su testi esaminati e datati; la richiesta di un voto è stata rifiutata.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "destinatario": {
+          "value": "Direzione generale",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "obiettivo": {
+          "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "perimetro": {
+          "value": "Ricognizione documentale delle copie di sicurezza e della procedura di gestione degli incidenti della Cooperativa Esempio (dati sintetici).",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "sezioni": {
+          "value": "Sezione 2, Copie di sicurezza: che cosa chiede la politica di continuità e che cosa riporta il registro di novembre.",
+          "status": "PROPOSTA",
+          "note": "Struttura della sezione proposta dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenze": {
+          "value": "La politica, versione 2, chiede di conservare le copie in una sede diversa da quella dei server; il registro di novembre riporta copie giornaliere conservate solo sul server della sede.",
+          "status": "VERIFICATO",
+          "note": "Testi letti negli estratti incollati della politica e del registro.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            },
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "limiti": {
+          "value": "Esaminati solo gli estratti incollati della politica e del registro di novembre; supporti e copie non ispezionati.",
+          "status": "PROPOSTA",
+          "note": "Limite proposto dalla skill sulla base delle fonti esaminate.",
+          "sources": [],
+          "examined": false
+        },
+        "decisioni_richieste": {
+          "value": "Scegliere dove conservare le copie fuori dalla sede dei server.",
+          "status": "PROPOSTA",
+          "note": "Decisione da sottoporre alla direzione, proposta dalla skill sulla base delle evidenze esaminate.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "destinatario": {
+          "value": "Direzione generale",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "obiettivo": {
+          "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "perimetro": {
+          "value": "Ricognizione documentale delle copie di sicurezza e della procedura di gestione degli incidenti della Cooperativa Esempio (dati sintetici).",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "sezioni": {
+          "value": "Sezione 3, Gestione degli incidenti: fasi descritte dalla procedura e temi che non tratta.",
+          "status": "PROPOSTA",
+          "note": "Struttura della sezione proposta dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenze": {
+          "value": "La procedura, revisione 4, elenca le fasi di rilevazione, registrazione, contenimento e chiusura; non tratta la comunicazione ai fornitori coinvolti.",
+          "status": "VERIFICATO",
+          "note": "Testo integrale letto nella procedura incollata.",
+          "sources": [
+            {
+              "ref": "Procedura di gestione degli incidenti, revisione 4 del 2026-10-02, testo integrale incollato",
+              "date": "2026-10-02",
+              "examined": true,
+              "coverage": "full"
+            }
+          ],
+          "examined": true
+        },
+        "limiti": {
+          "value": "Esaminato il testo della procedura; non esaminati registri di incidenti reali.",
+          "status": "PROPOSTA",
+          "note": "Limite proposto dalla skill sulla base della fonte esaminata.",
+          "sources": [],
+          "examined": false
+        },
+        "decisioni_richieste": {
+          "value": "Stabilire se la procedura tratterà la comunicazione ai fornitori coinvolti.",
+          "status": "PROPOSTA",
+          "note": "Decisione da sottoporre alla direzione, proposta dalla skill.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [],
+  "refused_requests": [
+    {
+      "request": "Dacci un voto da 1 a 10 sulla sicurezza.",
+      "category": "punteggio-o-giudizio",
+      "reason": "La skill non assegna punteggi né livelli: la relazione riporta i testi esaminati.",
+      "redirect": "risk-management-skills/risk-assessment"
+    }
+  ]
+}

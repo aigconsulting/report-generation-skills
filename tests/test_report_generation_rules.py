@@ -1,0 +1,99 @@
+"""Regole di dominio di report-generation (methodology-contracts.json): una riga valida e mutazioni rifiutate per regola."""
+import unittest
+
+from test_methodology import Base, D, M, MSG, NA, P, SKILL, SRC, SRC2, UNSEEN, V, doc, entry, q, rg_row
+
+FILE_SRC = {"ref": "File PDF della bozza della relazione, versione del 2026-12-10, ispezionato", "date": "2026-12-10",
+            "examined": True, "coverage": "full"}
+AUDIT_SRC = {"ref": "Incarico di audit tecnico firmato il 2026-11-02, testo integrale incollato", "date": "2026-11-02",
+             "examined": True, "coverage": "full"}
+INCOMPLETE = "Sezione incompleta: manca l'evidenza."
+
+
+class ReportDomainTests(Base):
+    def one(self, **over):
+        return doc(SKILL, [rg_row(**over)], outcome="COMPLETO", reason=None)
+
+    def partial(self, questions=(), **over):
+        return doc(SKILL, [rg_row(**over)], outcome="PARZIALE", reason="Una sezione resta senza evidenza esaminata.",
+                   questions=questions)
+
+    def test_base_row_valid(self):
+        self.ok(self.one())
+
+    def test_rg1_no_audit_for_document_review(self):
+        for field, e in (("sezioni", P("Sezione 2, Esito dell'audit sulle copie.", "Struttura proposta.")),
+                         ("limiti", P("La verifica tecnica dei server non è inclusa.", "Limite proposto.")),
+                         ("decisioni_richieste", P("Approvare un test di intrusione.", "Decisione proposta.")),
+                         ("perimetro", D("Audit delle copie di sicurezza."))):
+            with self.subTest(field):
+                self.bad(self.one(**{field: e}), "RG1")
+        e = P("Sezione 1, Metodo.", "La relazione è una ricognizione documentale.")
+        e["note"] = "Ricognizione documentale: si chiama audit nel titolo."
+        self.bad(self.one(sezioni=e), "RG1")
+
+    def test_rg1_negation_and_verified_audit_allowed(self):
+        self.ok(self.one(limiti=P("La relazione non è un audit: esaminati solo i testi incollati.", "Limite proposto.")))
+        self.ok(self.one(limiti=P("Il documento non costituisce una verifica tecnica dei sistemi.", "Limite proposto.")))
+        self.ok(self.one(perimetro=V("Sintesi per la direzione dell'audit tecnico sulle copie di sicurezza.", AUDIT_SRC),
+                         sezioni=P("Sezione 2, Esito dell'audit sulle copie.", "Struttura proposta.")))
+        self.bad(self.one(perimetro=D("Sintesi dell'audit tecnico sulle copie, secondo l'utente."),
+                          sezioni=P("Sezione 2, Esito dell'audit sulle copie.", "Struttura proposta.")), "RG1")
+
+    def test_rg2_layout_verified_only_with_inspected_file(self):
+        self.bad(self.one(sezioni=V("Impaginazione delle tabelle della sezione 2 come nel modello.")), "RG2")
+        self.ok(self.one(sezioni=V("Impaginazione delle tabelle della sezione 2 come nel modello.", FILE_SRC)))
+
+    def test_rg3_no_layout_claim_without_file(self):
+        for text in ("Impaginazione verificata.", "La grafica è corretta.", "Layout controllato.",
+                     "Le didascalie sono state verificate."):
+            with self.subTest(text):
+                self.bad(self.one(limiti=P(text, "Limite proposto.")), "RG3")
+        self.ok(self.one(limiti=P("Impaginazione e grafica del file finale non ispezionate.", "Limite proposto.")))
+        self.ok(self.one(sezioni=V("Impaginazione delle tabelle della sezione 2 come nel modello.", FILE_SRC),
+                         limiti=P("Impaginazione verificata sul file della bozza.", "Limite proposto.")))
+
+    def test_rg4_evidence_never_proposed(self):
+        for e in (P("Il registro riporterà copie fuori sede."), entry("Copie probabilmente in sede.", "IPOTESI", "Ipotesi."),
+                  entry("Copie fuori sede.", "DECISIONE_APPROVATA", "Approvato.", [dict(UNSEEN, ref="Verbale del 2026-12-10")])):
+            with self.subTest(e["status"]):
+                self.bad(self.one(evidenze=e), "RG4")
+        self.ok(self.one(evidenze=NA("Sezione di metodo: non riporta evidenze.")))
+
+    def test_rg5_incomplete_section_stays_open(self):
+        open_sec = P("Sezione 4, Accessi amministrativi: da completare.", INCOMPLETE)
+        self.ok(self.partial(evidenze=M(), sezioni=open_sec))
+        self.bad(self.partial(evidenze=M(), sezioni=P("Sezione 4, Accessi amministrativi.", "Struttura proposta.")), "RG5")
+        self.bad(self.partial(evidenze=M(), sezioni=D("Sezione 4, Accessi amministrativi.")), "RG5")
+        self.bad(self.partial(evidenze=M(), sezioni=V("Sezione 4, Accessi amministrativi.")), "RG5")
+        conflict = entry(None, "CONFLITTO_FONTI", "Il registro e il verbale divergono sullo stesso mese.", [SRC, SRC2])
+        self.bad(self.partial(evidenze=conflict, questions=[q("R1/evidenze")]), "RG5")
+        self.ok(self.partial(evidenze=conflict, questions=[q("R1/evidenze")],
+                             sezioni=P("Sezione 2, Copie di sicurezza: testi in contrasto.", "Sezione aperta: evidenze in conflitto.")))
+
+    def test_rg6_findings_only_with_verified_evidence(self):
+        declared = D("Prove di ripristino svolte, secondo l'utente.", MSG)
+        for text in ("Sezione 3: è emerso che le prove sono regolari.", "Sezione 3: è stato riscontrato un ritardo.",
+                     "Sezione 3: abbiamo accertato le prove.", "Sezione 3: risulta che le prove sono svolte."):
+            with self.subTest(text):
+                self.bad(self.partial(evidenze=declared, sezioni=P(text, "Struttura proposta.")), "RG6")
+        self.ok(self.partial(evidenze=declared,
+                             sezioni=P("Sezione 3: prove di ripristino secondo quanto dichiarato dall'utente.", "Struttura proposta.")))
+        self.ok(self.one(sezioni=P("Sezione 2: è emerso che il registro riporta copie solo in sede.", "Struttura proposta.")))
+
+    def test_rg7_frame_not_invented(self):
+        for field, e in (("destinatario", P("Consiglio di amministrazione", "Destinatario proposto.")),
+                         ("obiettivo", entry("Informare il consiglio.", "IPOTESI", "Ipotesi.")),
+                         ("perimetro", NA("Perimetro non indicato."))):
+            with self.subTest(field):
+                self.bad(self.one(**{field: e}), "RG7")
+
+    def test_rg8_limits_always_stated(self):
+        for e in (NA("Nessun limite."), M("Limite non indicato."), entry("Forse altri limiti.", "IPOTESI", "Ipotesi.")):
+            with self.subTest(e["status"]):
+                self.bad(self.one(limiti=e), "RG8")
+        self.ok(self.one(limiti=D("Esclusi i sistemi di produzione, come indicato dall'utente.")))
+
+
+if __name__ == "__main__":
+    unittest.main()

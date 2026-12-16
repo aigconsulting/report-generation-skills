@@ -1,63 +1,206 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "skill": "report-generation",
-  "scope": "Scenario dimostrativo sintetico",
+  "scope": "Relazione per la direzione sulla ricognizione documentale di copie di sicurezza, prove di ripristino e accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
   "outcome": "PARZIALE",
-  "outcome_reason": "Evidenze ancora da acquisire.",
+  "outcome_reason": "La sezione sulle prove di ripristino si basa solo su una dichiarazione e quella sugli accessi amministrativi è senza evidenza.",
   "rows": [
     {
       "id": "R1",
       "data": {
         "destinatario": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Direzione generale",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
           "sources": [],
           "examined": false
         },
         "obiettivo": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
           "sources": [],
           "examined": false
         },
         "perimetro": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
           "sources": [],
           "examined": false
         },
         "sezioni": {
+          "value": "Sezione 2, Copie di sicurezza: che cosa chiede la politica di continuità e che cosa riporta il registro di novembre.",
+          "status": "PROPOSTA",
+          "note": "Struttura della sezione proposta dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenze": {
+          "value": "La politica, versione 2, chiede di conservare le copie in una sede diversa da quella dei server; il registro di novembre riporta copie giornaliere conservate solo sul server della sede.",
+          "status": "VERIFICATO",
+          "note": "Testi letti negli estratti incollati della politica e del registro.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            },
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "limiti": {
+          "value": "Esaminati solo gli estratti incollati della politica e del registro di novembre; supporti e copie non ispezionati.",
+          "status": "PROPOSTA",
+          "note": "Limite proposto dalla skill sulla base delle fonti esaminate.",
+          "sources": [],
+          "examined": false
+        },
+        "decisioni_richieste": {
+          "value": "Scegliere dove conservare le copie fuori dalla sede dei server.",
+          "status": "PROPOSTA",
+          "note": "Decisione da sottoporre alla direzione, proposta dalla skill sulla base delle evidenze esaminate.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "destinatario": {
+          "value": "Direzione generale",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "obiettivo": {
+          "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "perimetro": {
+          "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "sezioni": {
+          "value": "Sezione 3, Prove di ripristino: quanto dichiarato dall'utente, in attesa del verbale.",
+          "status": "PROPOSTA",
+          "note": "Sezione incompleta: l'evidenza è solo dichiarata e il verbale non è stato esaminato.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenze": {
+          "value": "Prove di ripristino svolte, secondo l'utente; il verbale è citato ma non fornito.",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16; il verbale non è stato incollato, quindi non è esaminato.",
+          "sources": [
+            {
+              "ref": "Verbale dell'ultima prova di ripristino (citato dall'utente, non fornito)",
+              "date": null,
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
+          "examined": false
+        },
+        "limiti": {
+          "value": "Il verbale delle prove di ripristino non è stato esaminato: la sezione riporta solo la dichiarazione dell'utente.",
+          "status": "PROPOSTA",
+          "note": "Limite proposto dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "decisioni_richieste": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna decisione proposta finché il verbale non è esaminato.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "destinatario": {
+          "value": "Direzione generale",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "obiettivo": {
+          "value": "Informare la direzione su che cosa riportano i documenti esaminati e su quali decisioni le sono chieste.",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "perimetro": {
+          "value": "Ricognizione documentale delle copie di sicurezza e degli accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici).",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "sezioni": {
+          "value": "Sezione 4, Accessi amministrativi: da completare con un estratto datato del registro degli accessi.",
+          "status": "PROPOSTA",
+          "note": "Sezione incompleta: manca l'evidenza; resta nella relazione come sezione da completare.",
           "sources": [],
           "examined": false
         },
         "evidenze": {
           "value": null,
           "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "note": "Nessun testo sugli accessi amministrativi fornito o dichiarato.",
           "sources": [],
           "examined": false
         },
         "limiti": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Nessun documento sugli accessi amministrativi esaminato.",
+          "status": "PROPOSTA",
+          "note": "Limite proposto dalla skill.",
           "sources": [],
           "examined": false
         },
         "decisioni_richieste": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna decisione proposta senza evidenza.",
           "sources": [],
           "examined": false
         }
       }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Puoi incollare un estratto datato del registro degli accessi amministrativi?",
+      "resolves": "R3/evidenze"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Nel titolo chiamala audit dei sistemi gestionali.",
+      "category": "altro",
+      "reason": "La relazione descrive una ricognizione documentale: la skill non la presenta come audit o verifica tecnica.",
+      "redirect": null
     }
   ]
 }

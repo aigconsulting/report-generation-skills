@@ -1,11 +1,193 @@
 {
-  "report-generation": [
-    "destinatario",
-    "obiettivo",
-    "perimetro",
-    "sezioni",
-    "evidenze",
-    "limiti",
-    "decisioni_richieste"
-  ]
+  "version": "1.1",
+  "skills": {
+    "report-generation": {
+      "fields": [
+        "destinatario",
+        "obiettivo",
+        "perimetro",
+        "sezioni",
+        "evidenze",
+        "limiti",
+        "decisioni_richieste"
+      ],
+      "essential": [
+        "perimetro",
+        "sezioni"
+      ],
+      "facts": [
+        "evidenze"
+      ],
+      "source_fields": [
+        "perimetro",
+        "evidenze"
+      ],
+      "quoted_fields": [],
+      "rules": [
+        {
+          "id": "RG1-niente-audit",
+          "type": "forbidden_text",
+          "fields": [
+            "*"
+          ],
+          "patterns": [
+            "(?<!non è un )(?<!non costituisce un )\\baudit\\b",
+            "(?<!non è una )(?<!non costituisce una )\\bverific(a|he)\\s+tecnic(a|he)\\b",
+            "\\btest\\s+di\\s+(intrusione|penetrazione)\\b",
+            "\\bpenetration\\s+test\\b",
+            "\\bvulnerability\\s+assessment\\b"
+          ],
+          "unless": {
+            "field": "perimetro",
+            "status_in": [
+              "VERIFICATO"
+            ],
+            "value_matches": "\\baudit\\b|verific(a|he)\\s+tecnic|test\\s+di\\s+(intrusione|penetrazione)|penetration\\s+test|vulnerability\\s+assessment"
+          },
+          "message": "una ricognizione documentale non si chiama audit, verifica tecnica o test di intrusione: lo si scrive solo se il perimetro VERIFICATO (incarico o rapporto incollato) lo dice",
+          "why": "Brief, decisione 6, e SKILL originale di Ivan: non qualificare una ricognizione documentale come audit tecnico. Ammesse le negazioni «non è un audit», «non costituisce una verifica tecnica»."
+        },
+        {
+          "id": "RG2-impaginazione-ispezionata",
+          "type": "implies",
+          "if": {
+            "field": "sezioni",
+            "status_in": [
+              "VERIFICATO"
+            ],
+            "value_matches": "impaginaz|grafic|layout|formattaz|didascal"
+          },
+          "then": {
+            "field": "sezioni",
+            "source_ref_matches": "\\b(file|pdf|docx|pptx|odt)\\b",
+            "examined": true
+          },
+          "message": "impaginazione, grafica o didascalie sono VERIFICATO solo con il file del documento ispezionato (fonte esaminata che nomina il file)",
+          "why": "Brief, decisione 6: impaginazione o grafica mai VERIFICATO senza ispezione del file; un testo incollato non mostra l'impaginazione."
+        },
+        {
+          "id": "RG3-niente-impaginazione-dichiarata-corretta",
+          "type": "forbidden_text",
+          "fields": [
+            "*"
+          ],
+          "patterns": [
+            "\\b(impaginazion\\w*|grafic\\w*|layout|formattazion\\w*|didascali\\w*)\\s+((è|sono|risulta|risultano)\\s+)?((stat[aoie])\\s+)?(verificat|controllat|corrett|ispezionat|validat)\\w*"
+          ],
+          "unless": {
+            "field": "sezioni",
+            "status_in": [
+              "VERIFICATO"
+            ],
+            "source_ref_matches": "\\b(file|pdf|docx|pptx|odt)\\b"
+          },
+          "message": "nessuna frase dice che impaginazione o grafica sono verificate o corrette senza il file ispezionato in sezioni",
+          "why": "Completa RG2: la stessa affermazione non può comparire in un altro campo o in una nota con uno stato diverso."
+        },
+        {
+          "id": "RG4-evidenze-mai-proposte",
+          "type": "allowed_status",
+          "fields": [
+            "evidenze"
+          ],
+          "statuses": [
+            "VERIFICATO",
+            "DICHIARATO",
+            "MANCANTE",
+            "DA_CONFERMARE",
+            "NON_VERIFICABILE",
+            "CONFLITTO_FONTI",
+            "NON_APPLICABILE"
+          ],
+          "message": "le evidenze non sono mai PROPOSTA, IPOTESI o DECISIONE_APPROVATA: o sono lette o dichiarate, o restano aperte (NON_APPLICABILE con motivo per una sezione che non ne richiede)",
+          "why": "Brief, decisione 6: niente risultati inventati. Un risultato della relazione è un'evidenza: la skill non la propone né la ipotizza."
+        },
+        {
+          "id": "RG5-sezione-incompleta",
+          "type": "implies",
+          "if": {
+            "field": "evidenze",
+            "status_in": [
+              "MANCANTE",
+              "DA_CONFERMARE",
+              "NON_VERIFICABILE",
+              "CONFLITTO_FONTI"
+            ]
+          },
+          "then": {
+            "field": "sezioni",
+            "status_in": [
+              "MANCANTE",
+              "DA_CONFERMARE",
+              "NON_VERIFICABILE",
+              "CONFLITTO_FONTI",
+              "PROPOSTA"
+            ],
+            "note_matches": "incomplet|da completare|mancan|\\bmanca\\b|in attesa|non fornit|non esaminat|in conflitto|aperta"
+          },
+          "message": "una sezione senza evidenza disponibile resta aperta o proposta, con una nota che la dichiara incompleta",
+          "why": "Brief, decisione 6, e SKILL originale di Ivan: una sezione incompleta resta esplicitamente tale."
+        },
+        {
+          "id": "RG6-risultati-solo-da-evidenze",
+          "type": "forbidden_text",
+          "fields": [
+            "sezioni",
+            "limiti",
+            "decisioni_richieste"
+          ],
+          "patterns": [
+            "\\b(è|sono)\\s+emers\\w*",
+            "\\bemerg\\w*\\s+che\\b",
+            "\\b(risulta|risultano)\\s+che\\b",
+            "\\b(si\\s+è|si\\s+sono|è\\s+stat[oa]|sono\\s+stat[ie])\\s+(riscontrat|accertat|rilevat|constatat|dimostrat)\\w*",
+            "\\b(abbiamo|ho|hanno)\\s+(riscontrat|accertat|rilevat|constatat|dimostrat)\\w*"
+          ],
+          "unless": {
+            "field": "evidenze",
+            "status_in": [
+              "VERIFICATO"
+            ]
+          },
+          "message": "formule di risultato («è emerso», «è stato riscontrato», «risulta che») solo in una sezione la cui evidenza è VERIFICATO; altrimenti si scrive che cosa è stato dichiarato o che cosa manca",
+          "why": "Brief, decisione 6: niente risultati inventati; una dichiarazione o un'evidenza assente non diventano un risultato accertato."
+        },
+        {
+          "id": "RG7-cornice-non-inventata",
+          "type": "allowed_status",
+          "fields": [
+            "destinatario",
+            "obiettivo",
+            "perimetro"
+          ],
+          "statuses": [
+            "VERIFICATO",
+            "DICHIARATO",
+            "DECISIONE_APPROVATA",
+            "DA_CONFERMARE",
+            "MANCANTE",
+            "CONFLITTO_FONTI",
+            "NON_VERIFICABILE"
+          ],
+          "message": "destinatario, obiettivo e perimetro vengono dall'utente o da un testo esaminato: mai PROPOSTA o IPOTESI, mai NON_APPLICABILE",
+          "why": "SKILL originale di Ivan: se mancano gli input, esplicitare ciò che impedisce di procedere e non inventare dati; ogni relazione ha un destinatario, un obiettivo e un perimetro."
+        },
+        {
+          "id": "RG8-limiti-dichiarati",
+          "type": "allowed_status",
+          "fields": [
+            "limiti"
+          ],
+          "statuses": [
+            "PROPOSTA",
+            "DICHIARATO",
+            "VERIFICATO",
+            "DECISIONE_APPROVATA"
+          ],
+          "message": "ogni sezione dichiara i propri limiti (almeno le fonti esaminate e quelle no): mai NON_APPLICABILE, MANCANTE o IPOTESI",
+          "why": "SKILL originale di Ivan: assunzioni e limiti dichiarati, controlli non eseguiti dichiarati. La skill può sempre proporre il limite."
+        }
+      ]
+    }
+  }
 }
