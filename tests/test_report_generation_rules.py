@@ -141,6 +141,17 @@ class ReportDomainTests(Base):
         d["rows"][0]["data"]["evidenze"]["note"] = "Dichiarato dall'utente; verbale del 2026-11-30 citato, non fornito."
         self.ok(d)
 
+    def test_scope_null_without_rows(self):
+        """Prova cieca 1 (01, 05): con `scope` null la SKILL non scrive righe, perché `perimetro` MANCANTE in una riga
+        sarebbe lo stesso dato di `scope` e il validatore chiederebbe due domande su di esso."""
+        ask = q("scope", text="Su che cosa e su quali documenti va scritta la relazione?")
+        d = doc(SKILL, [], outcome="BLOCCATO_DA_DATI", scope=None,
+                reason="Manca il perimetro della relazione; destinatario indicato: la direzione.", questions=[ask])
+        self.ok(d)
+        d["rows"] = [{"id": "R1", "data": rg_row(perimetro=M("Perimetro non indicato."),
+                                                  sezioni=M("Sezione incompleta: manca il perimetro."), evidenze=M())}]
+        self.bad(d, "servono almeno 3")
+
 
 if __name__ == "__main__":
     unittest.main()
